@@ -48,7 +48,7 @@ class Login
 			$msg .= \View\Login::unidentified_user();
 		}
 
-		return Helper::view([
+		return \Helper::view([
 			\View\Template::head($menu_a),
 			\View\Login::open_form(),
 			$msg,

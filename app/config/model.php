@@ -9,7 +9,7 @@ class Model
 	const DATABASE_TYPE = "MySql";  // "csv"
 	const DATABASE_NAME = "press_2026_v11";
 
-	const MENU_DB =  'menu.csv'; // menu description
+	const MENU_DB =  'menu.xml'; // menu description
 
 	const LOGIN_DB = 'login.csv'; // user description
 

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<menu>
+    <item><label>Accueil</label><page>home</page><subpage></subpage></item>
+    <item><label>Recherche</label><page>search</page><subpage></subpage></item>
+    <item><label>Temps de lecture</label><page>readtime</page><subpage></subpage></item>
+    <item><label>Favoris</label><page>favorite</page><subpage></subpage></item>
+    <item><label>Options</label><page>options</page><subpage></subpage></item>
+    <item><label>Connexion</label><page>login</page><subpage></subpage></item>
+    <item><label>À propos</label><page>static_content</page><subpage>about</subpage></item>
+    <item><label>CGV</label><page>static_content</page><subpage>cgv</subpage></item>
+</menu>

@@ -7,23 +7,23 @@ use Config\Model;
 
 class Template
 {
-	public static function get_menu()
-	{
-		// Récupère le contenu du fichier menu2.csv
-		$menuContent  = file_get_contents( App::DATABASE_DIR . Model::MENU_DB);
+	    /**
+     * Lit le menu dans le fichier XML
+     * @return array liste des entrées [libellé, page, sous-page]
+     */
+    public static function get_menu(): array
+    {
+        $xml = simplexml_load_file(App::DATABASE_DIR . Model::MENU_DB);
+        if ($xml === false) {
+            return [];   // fichier absent ou mal formé : menu vide plutôt qu'une erreur
+        }
 
-		// Supprime les lignes vides et divise en lignes
-		$menuLines = array_filter(explode("\n", $menuContent ));
-
-		// Transform chaque ligne en tableau associatif
-		$menu = array_map(
-			fn($line) => explode('|', trim($line)),
-			$menuLines
-		);
-
-		// var_dump($menu);
-		return $menu;
-	}
+        $menu_a = [];
+        foreach ($xml->item as $item) {
+            $menu_a[] = [(string) $item->label, (string) $item->page, (string) $item->subpage];
+        }
+        return $menu_a;
+    }
 
 }
 
