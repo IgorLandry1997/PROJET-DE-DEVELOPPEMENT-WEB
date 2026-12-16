@@ -47,6 +47,8 @@ class Login
         ]);
 
         $json = @file_get_contents(DbConfig::LOGIN_API_URL, false, $context);
+        
+
         return $json === false ? null : $json;
     }
 }
