@@ -7,11 +7,11 @@ class Counter
 	public static function main(): string
 	{
 		// model
-		$menu_a = \Model\Template::get_menu();
+		
 
 		// view
 		return \Helper::view([
-			\View\Template::head( $menu_a, true ), // true = include vue.js libraries
+			Layout::head(true), // true = include vue.js libraries
 			\View\Counter::fetch_sample(),
 			\View\Counter::vuejs_fetch_sample(),
 			\View\Template::foot(),

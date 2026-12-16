@@ -10,7 +10,7 @@ class Static_content
         $key = $_GET['subpage'] ?? 'about';
 
         // model
-        $menu_a = \Model\Template::get_menu();
+       
         $page = \Model\Static_content::get_page($key);
 
         // view
@@ -19,7 +19,7 @@ class Static_content
             : \View\Static_content::not_found();
 
         return \Helper::view([
-            \View\Template::head($menu_a),
+            Layout::head(),
             $body,
             \View\Template::foot(),
         ]);

@@ -6,15 +6,17 @@ use Config\App;
 
 class Template
 {
-    /**
+        /**
      * Haut de chaque page : <head>, header, menu
      * @param array $menu_a liste des entrées du menu [libellé, page, sous-page]
      * @param bool $include_vuejs_b true = charger les scripts Vue.js
+     * @param string $user_name nom de l'utilisateur connecté ('' = non identifié)
      */
-    public static function head(array $menu_a = [], bool $include_vuejs_b = false): string
+    public static function head(array $menu_a = [], bool $include_vuejs_b = false, string $user_name = ''): string
     {
         $vuejs = $include_vuejs_b ? self::vuejs_scripts() : '';
         $menu = self::menu($menu_a);
+        $user_box = self::user_box($user_name);
 
         return <<<HTML
             <!DOCTYPE html>
@@ -36,12 +38,26 @@ class Template
             <header class="site-header">
                 <div class="container d-flex justify-content-between align-items-center">
                     <a href="?page=home" class="logo text-white text-decoration-none fs-2 fw-bold">WebISFCE Info</a>
-                    <a href="?page=login" class="btn btn-outline-light">Se connecter</a>
+                    <div class="text-white">$user_box</div>
                 </div>
             </header>
             $menu
             <main class="container mt-4">
         HTML;
+    }
+
+        /**
+     * Zone utilisateur du header : non identifié + bouton, ou bonjour + déconnexion
+     */
+    private static function user_box(string $user_name): string
+    {
+        if ($user_name === '') {
+            return '<span class="me-3">Utilisateur non identifié</span>'
+                . '<a href="?page=login" class="btn btn-outline-light">Se connecter</a>';
+        }
+        $user_name = htmlspecialchars($user_name);
+        return "<span class=\"me-3\">Bonjour, <strong>$user_name</strong></span>"
+            . '<a href="?page=login&action=logout" class="btn btn-outline-light">Déconnexion</a>';
     }
 
     /**

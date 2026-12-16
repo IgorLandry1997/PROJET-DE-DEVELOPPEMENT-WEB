@@ -2,51 +2,51 @@
 
 namespace Model;
 
-use Config\App;
-use Config\Model;
-use Exception;
+use Config\Model as DbConfig;
 
 class Login
 {
-	/**
-	 * valider() vérifie que le nom entré par l'utilisateur existe bien dans
-	 * le fichier login.csv
-	 * @param string $input nom entré par l'utilisateur
-	 * @return array	[0] : true si existe, false si n'existe pas
-	 * 								[1, 2] : details sur l'utilisateur
-	 */
-	public static function validate($input)
-	{
-		try
-		{
-			// lecture fichier
-			$fh = fopen( App::DATABASE_DIR . Model::LOGIN_DB, 'r' );
-			while( ! feof($fh) )
-			{
-				$ligne = fgets($fh);
-				$user_info = explode( ';', trim($ligne) );
+    /**
+     * Vérifie le login et le mot de passe auprès de l'API du professeur
+     * @param string $login login saisi
+     * @param string $password mot de passe saisi
+     * @return array|null ['name' => ..., 'role' => ...] si identifié, sinon null
+     */
+    public static function check(string $login, string $password): ?array
+    {
+        $json = self::call_api($login, $password);
+        if ($json === null) {
+            return null;   // serveur injoignable : on considère l'utilisateur non identifié
+        }
 
-				if( $user_info[0] == $input )
-				{
-					// l'utilisateur a été identifié
-					// $_SESSION['id'] = $user_info[0];
-					// $_SESSION['role'] = $user_info[2];
-					fclose($fh);
-					return array( true, $user_info[0], $user_info[2] );
-				}
-			}
-			// l'utilisateur n'a pas été identifié
-			fclose($fh);
-			return array( false, null, null );
-		}
-		catch( Exception $e)
-		{
-			echo "Problem while reading file login2.csv : " . $e->getMessage();
-			return array( false, null, null );
-		}
-	}
+        $auth_a = json_decode($json, true);
+        if (empty($auth_a['identified'])) {
+            return null;   // réponse {"identified": false}
+        }
 
+        return [
+            'name' => $auth_a['name'] ?? $login,
+            'role' => $auth_a['role'] ?? 'user',
+        ];
+    }
+
+    /**
+     * Envoie login + mot de passe en POST à l'API, renvoie la réponse JSON brute
+     * @return string|null le JSON, ou null si le serveur ne répond pas
+     */
+    private static function call_api(string $login, string $password): ?string
+    {
+        $body = http_build_query(['login' => $login, 'passwd' => $password]);
+        $context = stream_context_create([
+            'http' => [
+                'method'  => 'POST',
+                'header'  => "Content-Type: application/x-www-form-urlencoded\r\n",
+                'content' => $body,
+                'timeout' => 5,
+            ],
+        ]);
+
+        $json = @file_get_contents(DbConfig::LOGIN_API_URL, false, $context);
+        return $json === false ? null : $json;
+    }
 }
-
-
-?>

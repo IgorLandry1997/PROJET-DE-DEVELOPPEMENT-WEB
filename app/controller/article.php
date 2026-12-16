@@ -10,7 +10,7 @@ class Article
         $id = (int) ($_GET['article_id'] ?? 0);
 
         // model
-        $menu_a = \Model\Template::get_menu();
+       
         $article = \Model\Press::get_article($id);
 
         // view
@@ -19,7 +19,7 @@ class Article
             : \View\Article::not_found();
 
         return \Helper::view([
-            \View\Template::head($menu_a),
+            Layout::head(),
             $body,
             \View\Template::foot(),
         ]);

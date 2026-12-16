@@ -11,6 +11,8 @@ class Model
 
 	const MENU_DB =  'menu.xml'; // menu description
 
+	const LOGIN_API_URL = 'https://playground.burotix.be/login/';
+
 	const LOGIN_DB = 'login.csv'; // user description
 
 	/**
