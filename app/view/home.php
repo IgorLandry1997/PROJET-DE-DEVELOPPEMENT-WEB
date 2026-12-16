@@ -29,7 +29,7 @@ class Home
      * @param array $art un article (id_art, title_art, hook_art, image_art)
      * @return string code HTML de la carte
      */
-    private static function article_card(array $art): string
+    public static function article_card(array $art): string
     {
         $id    = (int) $art['id_art'];
         $title = htmlspecialchars($art['title_art']);
