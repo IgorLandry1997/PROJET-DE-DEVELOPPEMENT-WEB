@@ -20,8 +20,12 @@ class Article
         }
 
         // view
+        // model : bannière du sponsor (seulement sous un article existant)
+        $banner_a = $article ? \Model\Banner::get() : null;
+
+        // view
         $body = $article
-            ? \View\Article::detail($article, isset($fav_a[$id]))
+            ? \View\Article::detail($article, isset($fav_a[$id])) . \View\Banner::show($banner_a)
             : \View\Article::not_found();
 
         return \Helper::view([

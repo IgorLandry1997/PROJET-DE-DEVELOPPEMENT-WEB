@@ -13,6 +13,8 @@ class Model
 
 	const LOGIN_API_URL = 'https://playground.burotix.be/login/';
 
+	const BANNER_API_URL = 'http://playground.burotix.be/adv/banner_for_isfce.json';
+
 	const LOGIN_DB = 'login.csv'; // user description
 
 	/**
