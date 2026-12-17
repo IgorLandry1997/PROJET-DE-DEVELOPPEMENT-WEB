@@ -5,11 +5,13 @@ namespace View;
 class Article
 {
     /**
-     * Page complète d'un article
-     * @param array $art article venant du Model (avec name_cat et name_rep)
+    * @param array $art article venant du Model (avec name_cat et name_rep)
+     * @param bool $is_fav_b true si l'article est déjà dans les favoris
      */
-    public static function detail(array $art): string
+
+    public static function detail(array $art, bool $is_fav_b = false): string
     {
+        $fav_button = self::fav_button((int) $art['id_art'], $is_fav_b);
         $title    = htmlspecialchars($art['title_art']);
         $hook     = htmlspecialchars(trim(preg_replace('/\s+/', ' ', $art['hook_art'])));
         $category = htmlspecialchars($art['name_cat']);
@@ -26,11 +28,29 @@ class Article
                     <h1 class="article-title">$title</h1>
                     <p class="article-meta">$date · Par <strong>$reporter</strong> · $readtime min de lecture</p>
                     $image
+                    $fav_button
                     <p class="article-lead">$hook</p>
                     <div class="article-content">$content</div>
                     <p><a href="?page=home">← Retour à l'accueil</a></p>
                 </div>
             </article>
+        HTML;
+    }
+
+        /**
+     * Bouton favoris : actif si l'article n'est pas encore favori, désactivé sinon
+     */
+    private static function fav_button(int $id, bool $is_fav_b): string
+    {
+        if ($is_fav_b) {
+            return '<p><button type="button" class="btn btn-secondary" disabled>★ Dans vos favoris</button> '
+                . '<a href="?page=favorite" class="ms-2">Voir mes favoris</a></p>';
+        }
+
+        return <<<HTML
+            <form method="post" action="?page=article&article_id=$id" class="mb-3">
+                <button type="submit" name="fav_action" value="add" class="btn btn-primary">☆ Ajouter aux favoris</button>
+            </form>
         HTML;
     }
 
