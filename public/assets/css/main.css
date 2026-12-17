@@ -354,3 +354,14 @@ body.opt-text-blue  { --bs-body-color: #1d4ed8; color: #1d4ed8; }
     padding: 0 8px;
     border-radius: 4px;
 }
+
+/* Couleurs dominantes claires : texte foncé dans le header, le menu et le footer */
+body.opt-color-cyan :is(.top-info, .site-header, .main-nav a, footer, footer .footer-title, footer a),
+body.opt-color-violet :is(.top-info, .site-header, .main-nav a, footer, footer .footer-title, footer a) {
+    color: #1a1a1a !important;
+}
+body.opt-color-cyan .site-header .btn-outline-light,
+body.opt-color-violet .site-header .btn-outline-light {
+    color: #1a1a1a;
+    border-color: #1a1a1a;
+}
