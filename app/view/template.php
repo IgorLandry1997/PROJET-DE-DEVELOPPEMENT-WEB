@@ -11,9 +11,11 @@ class Template
      * @param array $menu_a liste des entrées du menu [libellé, page, sous-page]
      * @param bool $include_vuejs_b true = charger les scripts Vue.js
      * @param string $user_name nom de l'utilisateur connecté ('' = non identifié)
+     * @param array $option_a options de présentation ['color' => ..., 'border' => ..., 'text' => ...]
      */
-    public static function head(array $menu_a = [], bool $include_vuejs_b = false, string $user_name = ''): string
+    public static function head(array $menu_a = [], bool $include_vuejs_b = false, string $user_name = '', array $option_a = []): string
     {
+        $body_class = self::body_class($option_a);
         $vuejs = $include_vuejs_b ? self::vuejs_scripts() : '';
         $menu = self::menu($menu_a);
         $user_box = self::user_box($user_name);
@@ -31,7 +33,7 @@ class Template
                 <link rel="icon" href="./assets/media/press16x16.ico" type="image/x-icon">
                 $vuejs
             </head>
-            <body>
+            <body class="$body_class">
             <div class="top-info">
                 <div class="container">Toute l'actualité, en toute simplicité</div>
             </div>
@@ -44,6 +46,17 @@ class Template
             $menu
             <main class="container mt-4">
         HTML;
+    }
+
+        /**
+     * Classes CSS du <body> selon les options, ex. "opt-color-cyan opt-border-thin opt-text-blue"
+     */
+    private static function body_class(array $option_a): string
+    {
+        if (!$option_a) {
+            return '';
+        }
+        return htmlspecialchars("opt-color-{$option_a['color']} opt-border-{$option_a['border']} opt-text-{$option_a['text']}");
     }
 
         /**

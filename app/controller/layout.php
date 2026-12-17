@@ -12,9 +12,11 @@ class Layout
     public static function head(bool $include_vuejs_b = false): string
     {
         $menu_a = \Model\Template::get_menu();
+        
         $user_name = $_SESSION['user']['name'] ?? '';
+        $option_a = $_SESSION['options'] ?? \Model\Options::DEFAULTS;
 
-        return \View\Template::head($menu_a, $include_vuejs_b, $user_name);
+        return \View\Template::head($menu_a, $include_vuejs_b, $user_name, $option_a);
     }
 
     /**

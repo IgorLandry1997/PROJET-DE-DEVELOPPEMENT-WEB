@@ -281,3 +281,45 @@ footer i:hover{
     background:#7a00ff;
     color:white;
 }
+
+/* =========================================================
+   OPTIONS DE PRÉSENTATION (Jour 6)
+   Les classes opt-... sont posées sur <body> par View\Template
+   ========================================================= */
+
+/* Couleur dominante : une variable CSS utilisée partout */
+body { --main-color: purple; }
+body.opt-color-violet { --main-color: violet; }
+body.opt-color-purple { --main-color: purple; }
+body.opt-color-cyan   { --main-color: cyan; }
+
+.top-info, .site-header, .main-nav {
+    background: linear-gradient(90deg, var(--main-color), var(--main-color), #ffffff);
+}
+footer {
+    background: linear-gradient(45deg, var(--main-color), var(--main-color), #606C88);
+}
+.btn-primary, .btn-primary:hover {
+    background: var(--main-color);
+    border-color: var(--main-color);
+}
+
+/* Bordures des cartes, tableaux, images et messages */
+body.opt-border-none  :is(.card, .table, .alert, article img) { border: none; }
+body.opt-border-thin  :is(.card, .table, .alert, article img) { border: 1px solid var(--main-color); }
+body.opt-border-thick :is(.card, .table, .alert, article img) { border: 4px solid var(--main-color); }
+
+/* Couleur du texte ordinaire */
+body.opt-text-black { --bs-body-color: #000000; color: #000000; }
+body.opt-text-grey  { --bs-body-color: #6c757d; color: #6c757d; }
+body.opt-text-blue  { --bs-body-color: #1d4ed8; color: #1d4ed8; }
+
+/* Aperçu des couleurs dans le formulaire Options */
+.color-swatch {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    border-radius: 50%;
+    vertical-align: middle;
+    border: 1px solid #999;
+}
