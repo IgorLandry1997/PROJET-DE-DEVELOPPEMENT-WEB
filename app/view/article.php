@@ -5,13 +5,14 @@ namespace View;
 class Article
 {
     /**
-    * @param array $art article venant du Model (avec name_cat et name_rep)
      * @param bool $is_fav_b true si l'article est déjà dans les favoris
+     * @param bool $logged_b true si un utilisateur est identifié
      */
 
-    public static function detail(array $art, bool $is_fav_b = false): string
+    public static function detail(array $art, bool $is_fav_b = false, bool $logged_b = false): string
     {
-        $fav_button = self::fav_button((int) $art['id_art'], $is_fav_b);
+        $fav_button = self::fav_button((int) $art['id_art'], $is_fav_b, $logged_b);
+        
         $title    = htmlspecialchars($art['title_art']);
         $hook     = htmlspecialchars(trim(preg_replace('/\s+/', ' ', $art['hook_art'])));
         $category = htmlspecialchars($art['name_cat']);
@@ -40,8 +41,14 @@ class Article
         /**
      * Bouton favoris : actif si l'article n'est pas encore favori, désactivé sinon
      */
-    private static function fav_button(int $id, bool $is_fav_b): string
+        /**
+     * Bouton favoris : invitation à se connecter, actif, ou désactivé si déjà favori
+     */
+    private static function fav_button(int $id, bool $is_fav_b, bool $logged_b): string
     {
+        if (!$logged_b) {
+            return '<p class="text-muted"><a href="?page=login">Connectez-vous</a> pour ajouter cet article à vos favoris.</p>';
+        }
         if ($is_fav_b) {
             return '<p><button type="button" class="btn btn-secondary" disabled>★ Dans vos favoris</button> '
                 . '<a href="?page=favorite" class="ms-2">Voir mes favoris</a></p>';

@@ -33,6 +33,18 @@ class Favorite
         HTML;
     }
 
+
+        /**
+     * Message pour un visiteur non identifié
+     */
+    public static function login_required(): string
+    {
+        return <<<HTML
+            <h2 class="news-title">Mes favoris</h2>
+            <p class="alert alert-info">Les favoris sont réservés aux utilisateurs identifiés. <a href="?page=login">Connectez-vous</a> pour gérer vos articles favoris.</p>
+        HTML;
+    }
+
     /**
      * Une ligne : date, titre cliquable, note avec - et +, bouton Retirer
      */

@@ -4,11 +4,20 @@ namespace Controller;
 
 class Favorite
 {
-    private const COOKIE_NAME = 'favorites';
+    private const COOKIE_PREFIX = 'favorites_';
     private const COOKIE_DAYS = 30;
 
     public static function main(): string
     {
+        // favoris réservés aux utilisateurs identifiés (réponse du professeur, 17/12/2026)
+        if (!self::is_allowed()) {
+            return \Helper::view([
+                Layout::head(),
+                \View\Favorite::login_required(),
+                \View\Template::foot(),
+            ]);
+        }
+
         // input : action sur un favori (formulaire POST de la page Favoris)
         $fav_a = self::read_cookie();
         $action = $_POST['fav_action'] ?? '';
@@ -44,20 +53,43 @@ class Favorite
     }
 
     /**
-     * Lit les favoris dans le cookie : JSON {"id": note, ...} -> tableau PHP nettoyé
+     * Les favoris sont-ils autorisés ? Oui seulement si un utilisateur est identifié
+     */
+    public static function is_allowed(): bool
+    {
+        return isset($_SESSION['user']['name']);
+    }
+
+    /**
+     * Nom du cookie propre à l'utilisateur connecté, ex. "favorites_Mercator"
+     */
+    private static function cookie_name(): string
+    {
+        $name = preg_replace('/[^A-Za-z0-9_]/', '_', $_SESSION['user']['name'] ?? '');
+        return self::COOKIE_PREFIX . $name;
+    }
+
+    /**
+     * Lit les favoris de l'utilisateur connecté : JSON {"id": note, ...} -> tableau PHP nettoyé
      */
     public static function read_cookie(): array
     {
-        $fav_a = json_decode($_COOKIE[self::COOKIE_NAME] ?? '{}', true);
+        if (!self::is_allowed()) {
+            return [];
+        }
+        $fav_a = json_decode($_COOKIE[self::cookie_name()] ?? '{}', true);
         return is_array($fav_a) ? \Model\Favorite::clean($fav_a) : [];
     }
 
     /**
-     * Enregistre les favoris dans le cookie, pour 30 jours
+     * Enregistre les favoris de l'utilisateur connecté, pour 30 jours
      */
     public static function save_cookie(array $fav_a): void
     {
+        if (!self::is_allowed()) {
+            return;
+        }
         $json = json_encode($fav_a, JSON_FORCE_OBJECT);
-        setcookie(self::COOKIE_NAME, $json, time() + self::COOKIE_DAYS * 24 * 3600);
+        setcookie(self::cookie_name(), $json, time() + self::COOKIE_DAYS * 24 * 3600);
     }
 }
