@@ -20,6 +20,11 @@ class Article
             Favorite::save_cookie($fav_a);
         }
 
+         // statistique : une consultation de plus (pas lors d'un clic sur « Ajouter aux favoris »)
+        if ($article && $_SERVER['REQUEST_METHOD'] === 'GET') {
+            Stats::record_view($id);
+        }
+
         // model : bannière du sponsor (seulement sous un article existant)
         $banner_a = $article ? \Model\Banner::get() : null;
 
